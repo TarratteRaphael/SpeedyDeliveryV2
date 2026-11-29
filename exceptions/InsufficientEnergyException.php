@@ -14,7 +14,7 @@ class InsufficientEnergyException extends LogicException
     */
     public function __construct(int $energyLevel, int $requiredEnergyLevel) 
     {
-        $message = 'Le véhicule n\'a pas assez d\'énergie, il lui reste ' . $energyLevel . ', et a besoin de ' . $requiredEnergyLevel . '%.';
+        $message = 'Le véhicule n\'a pas assez d\'énergie, il lui reste ' . $energyLevel . '%, et a besoin de ' . $requiredEnergyLevel . '%.';
         parent::__construct($message);
         $this->energyLevel = $energyLevel;
         $this->requiredEnergyLevel = $requiredEnergyLevel;
