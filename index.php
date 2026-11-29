@@ -3,6 +3,9 @@ require_once __DIR__ . '/enums/BulkType.php';
 require_once __DIR__ . '/enums/Status.php';
 require_once __DIR__ . '/enums/Authorization.php';
 
+require_once __DIR__ . '/fleet/Rechargeable.php';
+require_once __DIR__ . '/fleet/InternalCombustion.php';
+
 require_once __DIR__ . '/fleet/DeliveryPerson.php';
 
 require_once __DIR__ . '/merchandise/Merchandise.php';
