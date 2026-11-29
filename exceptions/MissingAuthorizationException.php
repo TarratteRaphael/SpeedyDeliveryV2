@@ -3,7 +3,7 @@
 /**
 * Levée quand le livreur affecté n'a pas l'habilitation requise pour le véhicule.
 */
-class MissingAuthorizationException extends LogicException
+class MissingAuthorizationException extends LogisticsException
 {
     private Authorization $requiredAuthorization;
 

@@ -3,7 +3,7 @@
 /**
 * Levée quand le niveau d'énergie d'un véhicule est insuffisant pour parcourir la distance demandée.
 */
-class InsufficientEnergyException extends LogicException
+class InsufficientEnergyException extends LogisticsException
 {
     private int $energyLevel;
     private int $requiredEnergyLevel;

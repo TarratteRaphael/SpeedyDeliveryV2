@@ -3,7 +3,7 @@
 /**
 * Levée quand le poids cumulé des colis dépasse la capacité maximale du véhicule.
 */
-class VehicleOverloadException extends LogicException
+class VehicleOverloadException extends LogisticsException
 {
     private float $maxLoadKg;
     private float $attemptedLoadKg;

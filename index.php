@@ -10,8 +10,8 @@ require_once __DIR__ . '/merchandise/Package.php';
 
 require_once __DIR__ . '/exceptions/LogisticsException.php';
 require_once __DIR__ . '/exceptions/VehicleOverloadException.php';
-// require_once __DIR__ . '/exceptions/InsufficientEnergyException.php';
-// require_once __DIR__ . '/exceptions/MissingAuthorizationException.php';
+require_once __DIR__ . '/exceptions/InsufficientEnergyException.php';
+require_once __DIR__ . '/exceptions/MissingAuthorizationException.php';
 
 
 $sand = new RawMaterial('RM-001', 500.0, 0.3, 120.0, BulkType::SOLID, 'CERT-42');
@@ -36,9 +36,23 @@ $box->markAsDelivered();
 
 // Test des exceptions
 
-// Test 1 : surcharge
+// surcharge
 try {
     throw new VehicleOverloadException(150.0, 200.0);
+} catch (LogisticsException $e) {
+    echo $e->getMessage() . PHP_EOL;
+}
+
+//énergie insuffisante
+try {
+    throw new InsufficientEnergyException(50, 20);
+} catch (Exception $e) {
+    echo $e->getMessage() . PHP_EOL;
+}
+
+// habilitation manquante
+try {
+    throw new MissingAuthorizationException(Authorization::DRONE_LICENSE);
 } catch (LogisticsException $e) {
     echo $e->getMessage() . PHP_EOL;
 }
