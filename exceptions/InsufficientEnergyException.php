@@ -12,7 +12,7 @@ class InsufficientEnergyException extends LogisticsException
     * @param int $requiredEnergyLevel Niveau d'énergie nécessaire pour le trajet
     * @param int $energyLevel         Niveau d'énergie actuel du véhicule
     */
-    public function __construct(int $energyLevel, int $requiredEnergyLevel) 
+    public function __construct(int $requiredEnergyLevel, int $energyLevel) 
     {
         $message = 'Le véhicule n\'a pas assez d\'énergie, il lui reste ' . $energyLevel . '%, et a besoin de ' . $requiredEnergyLevel . '%.';
         parent::__construct($message);
