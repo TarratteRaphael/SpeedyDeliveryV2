@@ -55,6 +55,6 @@ class ManufacturedProduct extends Merchandise
 
         public function technicalDataSheet(): string
     {
-        return 'Matière première ' . $this->reference . ' (' . $this->barcode . ')';
+        return 'Matière première ' . $this->reference . ' (code barre: ' . $this->barcode . ')';
     }
 }
