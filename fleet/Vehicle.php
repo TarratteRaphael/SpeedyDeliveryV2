@@ -27,4 +27,34 @@ abstract class Vehicle
         $this->assignedDeliveryPerson = null;
         $this->cargo = [];
     }
+
+    /**
+    * Retourne l'habilitation qu'un livreur doit posséder pour conduire ce type de véhicule.
+    */
+    abstract public function getRequiredAuthorization(): Authorization;
+
+    /**
+    * Calcule l'énergie consommée pour un trajet, en pourcentage.
+    *
+    * @param float $distanceKm Distance du trajet en km
+    * @return int Énergie consommée
+    */
+    abstract public function calculateConsumption(float $distanceKm): int;
+
+    /**
+    * Affecte un livreur au véhicule, à condition qu'il possède l'habilitation requise.
+    *
+    * @param DeliveryPerson $deliveryPerson Livreur à affecter
+    * @throws MissingAuthorizationException si le livreur n'a pas l'habilitation requise
+    */
+    public function assignDeliveryPerson(DeliveryPerson $deliveryPerson): void
+    {
+        $required = $this->getRequiredAuthorization();
+
+        if (!$deliveryPerson->hasAuthorization($required)) {
+            throw new MissingAuthorizationException($required);
+        }
+
+        $this->assignedDeliveryPerson = $deliveryPerson;
+    }
 }
