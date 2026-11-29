@@ -3,6 +3,8 @@ require_once __DIR__ . '/enums/BulkType.php';
 require_once __DIR__ . '/enums/Status.php';
 require_once __DIR__ . '/enums/Authorization.php';
 
+require_once __DIR__ . '/fleet/DeliveryPerson.php';
+
 require_once __DIR__ . '/merchandise/Merchandise.php';
 require_once __DIR__ . '/merchandise/RawMaterial.php';
 require_once __DIR__ . '/merchandise/ManufacturedProduct.php';
@@ -14,8 +16,9 @@ require_once __DIR__ . '/exceptions/InsufficientEnergyException.php';
 require_once __DIR__ . '/exceptions/MissingAuthorizationException.php';
 
 
+
 $sand = new RawMaterial('RM-001', 500.0, 0.3, 120.0, BulkType::SOLID, 'CERT-42');
-echo $sand->technicalDataSheet(); PHP_EOL;
+echo $sand->technicalDataSheet() . PHP_EOL;
 
 
 $shoes = new ManufacturedProduct('MP-001', 2.0, 0.02, 100.0, '3760123456789', true, 0.20);
@@ -56,3 +59,7 @@ try {
 } catch (LogisticsException $e) {
     echo $e->getMessage() . PHP_EOL;
 }
+$nicole = new DeliveryPerson('DP-001', 'Nicole', [Authorization::LICENSE_B, Authorization::BULK_HANDLING]);
+echo $nicole->getName() . PHP_EOL;
+var_dump($nicole->hasAuthorization(Authorization::LICENSE_B));
+var_dump($nicole->hasAuthorization(Authorization::DRONE_LICENSE));
