@@ -20,11 +20,19 @@ class VehicleOverloadException extends LogisticsException
         $this->attemptedLoadKg = $attemptedLoadKg;
     }
 
+    /**
+    * Retourne la capacité maximale du véhicule en kilogrammes.
+    *
+    */
     public function getMaxLoadKg(): float
     {
         return $this->maxLoadKg;
     }
 
+    /**
+    * Retourne le poids que l'on a tenté de charger en kilogrammes.
+    *
+    */
     public function getAttemptedLoadKg(): float
     {
         return $this->attemptedLoadKg;
