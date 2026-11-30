@@ -1,5 +1,5 @@
 <?php
-
+namespace SpeedyDelivery\Exceptions;
 /**
 * Levée quand le poids cumulé des colis dépasse la capacité maximale du véhicule.
 */

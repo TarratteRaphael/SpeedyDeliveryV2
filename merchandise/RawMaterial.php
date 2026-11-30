@@ -1,4 +1,6 @@
 <?php
+namespace SpeedyDelivery\Merchandise;
+use SpeedyDelivery\Enums\BulkType;
 /**
  * Matière première transportée en vrac, avec un type de vrac et un certificat de conformité.
  */
