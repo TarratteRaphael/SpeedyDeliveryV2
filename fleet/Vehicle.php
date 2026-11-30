@@ -49,12 +49,15 @@ abstract class Vehicle
     */
     public function assignDeliveryPerson(DeliveryPerson $deliveryPerson): void
     {
-        $required = $this->getRequiredAuthorization();
+        
 
-        if (!$deliveryPerson->hasAuthorization($required)) {
-            throw new MissingAuthorizationException($required);
-        }
+            $required = $this->getRequiredAuthorization();
+            
+            if (!$deliveryPerson->hasAuthorization($required)) {
+                throw new MissingAuthorizationException($required);
+                }
+                
+                $this->assignedDeliveryPerson = $deliveryPerson;
 
-        $this->assignedDeliveryPerson = $deliveryPerson;
     }
 }
