@@ -1,4 +1,5 @@
 <?php 
+namespace SpeedyDelivery\Merchandise;
 /**
  * Marchandise transportée dans un colis : classe mère de RawMaterial et ManufacturedProduct.
  */

@@ -1,5 +1,5 @@
 <?php 
-
+namespace SpeedyDelivery\Exceptions;
 /**
 * Levée quand le niveau d'énergie d'un véhicule est insuffisant pour parcourir la distance demandée.
 */

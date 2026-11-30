@@ -1,5 +1,6 @@
 <?php
-
+namespace SpeedyDelivery\Exceptions;
+use SpeedyDelivery\Enums\Authorization;
 /**
 * Levée quand le livreur affecté n'a pas l'habilitation requise pour le véhicule.
 */
