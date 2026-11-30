@@ -4,6 +4,7 @@
         // lamanu/datetime
         $tmp = explode('\\', $class_name);
         $class_clean = end($tmp);
-        require DOCUMENT_ROOT . '/classes/' . $class_clean . '.php';
+        $folder = strtolower($tmp[count($tmp) - 2]);
+        require DOCUMENT_ROOT . '/' . $folder . '/' . $class_clean . '.php';
     });
 
