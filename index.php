@@ -1,12 +1,17 @@
 <?php
-require_once __DIR__ . '/helper/config.php';
+require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/helper/autoload.php';
 
 use SpeedyDelivery\Enums\Authorization;
 use SpeedyDelivery\Enums\BulkType;
+
+use SpeedyDelivery\Exceptions\InsufficientEnergyException;
+use SpeedyDelivery\Exceptions\MissingAuthorizationException;
 use SpeedyDelivery\Exceptions\LogisticsException;
 use SpeedyDelivery\Exceptions\VehicleOverloadException;
+
 use SpeedyDelivery\Fleet\DeliveryPerson;
+
 use SpeedyDelivery\Merchandise\ManufacturedProduct;
 use SpeedyDelivery\Merchandise\Package;
 use SpeedyDelivery\Merchandise\RawMaterial;
