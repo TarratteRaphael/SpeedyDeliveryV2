@@ -1,19 +1,15 @@
 <?php
-require_once __DIR__ . '/enums/BulkType.php';
-require_once __DIR__ . '/enums/Status.php';
-require_once __DIR__ . '/enums/Authorization.php';
+require_once __DIR__ . '/helper/config.php';
+require_once __DIR__ . '/helper/autoload.php';
 
-require_once __DIR__ . '/fleet/DeliveryPerson.php';
-
-require_once __DIR__ . '/merchandise/Merchandise.php';
-require_once __DIR__ . '/merchandise/RawMaterial.php';
-require_once __DIR__ . '/merchandise/ManufacturedProduct.php';
-require_once __DIR__ . '/merchandise/Package.php';
-
-require_once __DIR__ . '/exceptions/LogisticsException.php';
-require_once __DIR__ . '/exceptions/VehicleOverloadException.php';
-require_once __DIR__ . '/exceptions/InsufficientEnergyException.php';
-require_once __DIR__ . '/exceptions/MissingAuthorizationException.php';
+use SpeedyDelivery\Enums\Authorization;
+use SpeedyDelivery\Enums\BulkType;
+use SpeedyDelivery\Exceptions\LogisticsException;
+use SpeedyDelivery\Exceptions\VehicleOverloadException;
+use SpeedyDelivery\Fleet\DeliveryPerson;
+use SpeedyDelivery\Merchandise\ManufacturedProduct;
+use SpeedyDelivery\Merchandise\Package;
+use SpeedyDelivery\Merchandise\RawMaterial;
 
 
 
