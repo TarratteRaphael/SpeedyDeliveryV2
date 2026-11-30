@@ -1,4 +1,5 @@
 <?php
+namespace SpeedyDelivery\Enums;
 /**
  * Forme sous laquelle une matière première est transportée en vrac : liquide, solide ou gaz.
  */

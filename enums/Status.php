@@ -1,4 +1,5 @@
 <?php
+namespace SpeedyDelivery\Enums;
 /**
  * Statut du colis : en attente, en transit ou livré.
  */
