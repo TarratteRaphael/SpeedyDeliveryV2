@@ -76,7 +76,7 @@ abstract class Vehicle
     * @throws VehicleOverloadException si le poids cumulé dépasse la capacité maximale
     */
 
-    public function loadPackage(Package $package) {
+    public function loadPackage(Package $package): void {
         if (($this->currentLoad + $package->getTotalWeight()) > $this->maxLoadKg) {
             throw new VehicleOverloadException($this->maxLoadKg, $this->currentLoad + $package->getTotalWeight());
         }
