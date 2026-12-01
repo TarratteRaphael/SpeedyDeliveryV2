@@ -1,4 +1,5 @@
 <?php
+namespace SpeedyDelivery\Merchandise;
 /**
  * Produit manufacturé transporté dans un colis, 
  * identifié par un code-barres 

@@ -1,4 +1,5 @@
 <?php
+namespace SpeedyDelivery\Enums;
 /**
  * Habilitation (permis ou licence) qu'un livreur peut posséder.
  */

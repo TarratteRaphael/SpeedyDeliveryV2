@@ -1,4 +1,6 @@
 <?php
+namespace SpeedyDelivery\Merchandise;
+use SpeedyDelivery\Enums\Status;
 
 class Package 
 {

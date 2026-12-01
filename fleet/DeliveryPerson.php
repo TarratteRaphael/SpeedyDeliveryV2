@@ -1,5 +1,6 @@
 <?php 
-
+namespace SpeedyDelivery\Fleet;
+use SpeedyDelivery\Enums\Authorization;
 /**
 * Livreur identifié par un matricule et disposant d'une liste d'habilitations.
 */
