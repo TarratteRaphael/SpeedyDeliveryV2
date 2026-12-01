@@ -1,7 +1,6 @@
 <?php
 namespace SpeedyDelivery\Fleet;
 
-use SpeedyDelivery\Fleet\DeliveryPerson;
 use SpeedyDelivery\Enums\Authorization;
 use SpeedyDelivery\Exceptions\InsufficientEnergyException;
 use SpeedyDelivery\Exceptions\MissingAuthorizationException;
@@ -57,8 +56,6 @@ abstract class Vehicle
     */
     public function assignDeliveryPerson(DeliveryPerson $deliveryPerson): void
     {
-        
-
             $required = $this->getRequiredAuthorization();
             
             if (!$deliveryPerson->hasAuthorization($required)) {
@@ -66,7 +63,6 @@ abstract class Vehicle
                 }
                 
                 $this->assignedDeliveryPerson = $deliveryPerson;
-
     }
 
     /**
@@ -75,12 +71,44 @@ abstract class Vehicle
     * @param Package $package Colis à charger
     * @throws VehicleOverloadException si le poids cumulé dépasse la capacité maximale
     */
-
-    public function loadPackage(Package $package): void {
+    public function loadPackage(Package $package): void 
+    {
         if (($this->currentLoad + $package->getTotalWeight()) > $this->maxLoadKg) {
             throw new VehicleOverloadException($this->maxLoadKg, $this->currentLoad + $package->getTotalWeight());
         }
         $this->cargo[] = $package;
         $this->currentLoad += $package->getTotalWeight();
+    }
+
+    /**
+    * Effectue un trajet : consomme de l'énergie si le niveau est suffisant.
+    *
+    * @param float $distanceKm Distance du trajet en km
+    * @throws InsufficientEnergyException si l'énergie restante ne permet pas le trajet
+    */
+    public function makeTrip(float $distanceKm): void
+    {
+        $tripConsumption = $this->calculateConsumption($distanceKm);
+
+        if ($this->energyLevel < $tripConsumption) {
+            throw new InsufficientEnergyException($tripConsumption, $this->energyLevel);
+        }
+        $this->energyLevel -= $tripConsumption;
+    }
+
+    /**
+    * Retourne le niveau d'énergie actuel du véhicule, en pourcentage.
+    */
+    public function getEnergyLevel(): int
+    {
+        return $this->energyLevel;
+    }
+
+    /**
+    * Retourne le poids actuellement chargé, en kg.
+    */
+    public function getCurrentLoad(): float
+    {
+        return $this->currentLoad;
     }
 }
