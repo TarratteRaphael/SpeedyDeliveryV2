@@ -1,4 +1,12 @@
 <?php
+namespace SpeedyDelivery\Fleet;
+
+use SpeedyDelivery\Fleet\DeliveryPerson;
+use SpeedyDelivery\Enums\Authorization;
+use SpeedyDelivery\Exceptions\InsufficientEnergyException;
+use SpeedyDelivery\Exceptions\MissingAuthorizationException;
+use SpeedyDelivery\Exceptions\VehicleOverloadException;
+use SpeedyDelivery\Merchandise\Package;
 /**
 * Véhicule de la flotte : porte des colis, consomme de l'énergie et peut être conduit par un livreur habilité.
 */
@@ -59,5 +67,20 @@ abstract class Vehicle
                 
                 $this->assignedDeliveryPerson = $deliveryPerson;
 
+    }
+
+    /**
+    * Charge un colis dans le véhicule, à condition de ne pas dépasser la capacité maximale.
+    *
+    * @param Package $package Colis à charger
+    * @throws VehicleOverloadException si le poids cumulé dépasse la capacité maximale
+    */
+
+    public function loadPackage(Package $package) {
+        if (($this->currentLoad + $package->getTotalWeight()) > $this->maxLoadKg) {
+            throw new VehicleOverloadException($this->maxLoadKg, $this->currentLoad + $package->getTotalWeight());
+        }
+        $this->cargo[] = $package;
+        $this->currentLoad += $package->getTotalWeight();
     }
 }
