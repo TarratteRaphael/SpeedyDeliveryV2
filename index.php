@@ -11,6 +11,7 @@ use SpeedyDelivery\Exceptions\LogisticsException;
 use SpeedyDelivery\Exceptions\VehicleOverloadException;
 
 use SpeedyDelivery\Fleet\DeliveryPerson;
+use SpeedyDelivery\Fleet\Van;
 
 use SpeedyDelivery\Merchandise\ManufacturedProduct;
 use SpeedyDelivery\Merchandise\Package;
@@ -64,3 +65,18 @@ $nicole = new DeliveryPerson('DP-001', 'Nicole', [Authorization::LICENSE_B, Auth
 echo $nicole->getName() . PHP_EOL;
 var_dump($nicole->hasAuthorization(Authorization::LICENSE_B));
 var_dump($nicole->hasAuthorization(Authorization::DRONE_LICENSE));
+
+// Test de la camionnette
+$van = new Van('AA-123-AA');
+$van->assignDeliveryPerson($nicole);
+
+$sandBox = new Package('PKG-002', $sand, false);
+
+$van->loadPackage($sandBox);
+echo $van->getCurrentLoad() . PHP_EOL;
+
+try {
+    $van->loadPackage($sandBox);
+} catch (LogisticsException $e) {
+    echo $e->getMessage() . PHP_EOL;
+}
