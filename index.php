@@ -11,6 +11,10 @@ use SpeedyDelivery\Exceptions\LogisticsException;
 use SpeedyDelivery\Exceptions\VehicleOverloadException;
 
 use SpeedyDelivery\Fleet\DeliveryPerson;
+use SpeedyDelivery\Fleet\Van;
+use SpeedyDelivery\Fleet\CargoBike;
+use SpeedyDelivery\Fleet\DeliveryDrone;
+
 
 use SpeedyDelivery\Merchandise\ManufacturedProduct;
 use SpeedyDelivery\Merchandise\Package;
@@ -64,3 +68,74 @@ $nicole = new DeliveryPerson('DP-001', 'Nicole', [Authorization::LICENSE_B, Auth
 echo $nicole->getName() . PHP_EOL;
 var_dump($nicole->hasAuthorization(Authorization::LICENSE_B));
 var_dump($nicole->hasAuthorization(Authorization::DRONE_LICENSE));
+
+
+// Test de la camionnette
+$van = new Van('AA-123-AA');
+$van->assignDeliveryPerson($nicole);
+
+$sandBox = new Package('PKG-002', $sand, false);
+
+$van->loadPackage($sandBox);
+echo $van->getCurrentLoad() . PHP_EOL;
+
+try {
+    $van->loadPackage($sandBox);
+} catch (LogisticsException $e) {
+    echo $e->getMessage() . PHP_EOL;
+}
+
+
+// Drone
+echo PHP_EOL . '--- Drone ---' . PHP_EOL;
+$drone = new DeliveryDrone('DR-001');
+
+try {
+    $drone->assignDeliveryPerson($nicole);
+} catch (LogisticsException $e) {
+    echo $e->getMessage() . PHP_EOL;
+}
+
+try {
+    $drone->assignDeliveryPerson($bob);
+    $drone->loadPackage($shoesBox);
+    echo $drone->getCurrentLoad() . PHP_EOL;
+
+    $drone->setStrongWind(true);
+    $drone->loadPackage($shoesBox);
+} catch (LogisticsException $e) {
+    echo $e->getMessage() . PHP_EOL;
+}
+
+try {
+    $drone->loadPackage($chairBox);
+    echo $drone->getCurrentLoad() . PHP_EOL;
+    $drone->makeTrip(40.0);
+} catch (LogisticsException $e) {
+    echo $e->getMessage() . PHP_EOL;
+}
+
+
+// Vélo cargo
+echo '--- Vélo cargo ---' . PHP_EOL;
+$bike = new CargoBike('VC-001');
+
+try {
+    $bike->assignDeliveryPerson($nicole);
+    $bike->loadPackage($chairBox);
+    echo $bike->getCurrentLoad() . PHP_EOL;
+    $bike->loadPackage($sandBox);
+} catch (LogisticsException $e) {
+    echo $e->getMessage() . PHP_EOL;
+}
+
+try {
+    $bike->makeTrip(30.0);
+    echo $bike->getEnergyLevel() . PHP_EOL;
+    $bike->makeTrip(30.0);
+} catch (LogisticsException $e) {
+    echo $e->getMessage() . PHP_EOL;
+}
+
+$bike->rechargeBattery();
+echo $bike->getEnergyLevel() . PHP_EOL;

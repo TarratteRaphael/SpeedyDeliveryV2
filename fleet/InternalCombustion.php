@@ -1,4 +1,7 @@
 <?php
+namespace SpeedyDelivery\Fleet;
+
+
 /**
 * Contrat des véhicules à moteur thermique, qui se remplissent de carburant.
 */
