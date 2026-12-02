@@ -51,7 +51,7 @@ try {
 }
 
 // Drone
-echo PHP_EOL . ' Drone ---' . PHP_EOL;
+echo PHP_EOL . 'Drone' . PHP_EOL;
 
 try {
     $drone->assignDeliveryPerson($nicole);
