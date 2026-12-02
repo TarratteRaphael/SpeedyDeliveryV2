@@ -29,4 +29,23 @@ class LogisticsHub
         $this->strongWindWeatherAlert = false;
     }
 
+    /**
+    * Enregistre un véhicule dans la flotte.
+    *
+    * @param Vehicle $vehicle Véhicule à enregistrer
+    */
+    public function registerVehicle(Vehicle $vehicle): void
+    {
+        $this->fleet[] = $vehicle;
+    }
+
+    /**
+    * Ajoute un colis sur le quai de réception.
+    *
+    * @param Package $package Colis reçu
+    */
+    public function addToReceptionDock(Package $package): void
+    {
+        $this->receptionDock[] = $package;
+    }
 }
