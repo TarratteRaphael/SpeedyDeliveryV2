@@ -89,15 +89,11 @@ class LogisticsHub
             $merchandise = $package->getMerchandise();
 
             if ($merchandise instanceof ManufacturedProduct) {
-                /** @var ManufacturedProduct $product */
                 $product = $merchandise;
-                echo 'Produit manufacturé : code-barres ' . $product->getBarcode()
-                    . ', taxes ' . $product->calculateTaxAmount() . PHP_EOL;
+                echo 'Produit manufacturé : code-barres ' . $product->getBarcode() . ', taxes ' . $product->calculateTaxAmount();
             } elseif ($merchandise instanceof RawMaterial) {
-                /** @var RawMaterial $material */
                 $material = $merchandise;
-                echo 'Matière première : certificat '
-                    . ($material->verifySealingCertificate() ? 'valide' : 'invalide') . PHP_EOL;
+                echo 'Matière première : certificat '. ($material->verifySealingCertificate() ? 'valide' : 'invalide');
             }
         }
     }
