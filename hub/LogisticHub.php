@@ -1,4 +1,7 @@
 <?php
+
+namespace SpeedyDelivery\Hub;
+
 use SpeedyDelivery\Fleet\DeliveryDrone;
 use SpeedyDelivery\Fleet\Vehicle;
 use SpeedyDelivery\Merchandise\ManufacturedProduct;
