@@ -58,6 +58,27 @@ class ApplicationMain
 
         echo PHP_EOL . 'Affectation des livreurs' . PHP_EOL;
 
+           try {
+            $van->assignDeliveryPerson($nicole);
+            echo 'Nicole affectée à la camionnette.' . PHP_EOL;
+        } catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
+        }
+
+        try {
+            $bike->assignDeliveryPerson($billy);
+            echo 'Billy affecté au vélo cargo.' . PHP_EOL;
+        } catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
+        }
+
+        try {
+            $drone->assignDeliveryPerson($billy);
+            echo 'Billy affecté au drone.' . PHP_EOL;
+        } catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
+        }
+
         
     }
 
