@@ -50,7 +50,15 @@ class ApplicationMain
         $shoesBox = new Package('PKG-004', $shoes, true);
         $chairBox = new Package('PKG-005', $chair, false);
 
+        echo 'Quai de réception' . PHP_EOL;
+        $hub->addToReceptionDock($sandBox);
+        $hub->addToReceptionDock($shoesBox);
+        $hub->addToReceptionDock($chairBox);
+        $hub->controlReceptionDock();
 
+        echo PHP_EOL . 'Affectation des livreurs' . PHP_EOL;
+
+        
     }
 
 }

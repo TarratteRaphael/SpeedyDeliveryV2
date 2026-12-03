@@ -1,18 +1,11 @@
 <?php
-// Création des objets
-$sand = new RawMaterial('RM-001', 500.0, 0.3, 120.0, BulkType::SOLID, 'CERT-42');
-$shoes = new ManufacturedProduct('MP-001', 2.0, 0.02, 100.0, '3760123456789', true, 0.20);
-$heavyBox = new Package('PKG-001', $sand, false);    // 500 kg
-$fragileBox = new Package('PKG-002', $shoes, true);  // 2 kg, fragile
 
-$nicole = new DeliveryPerson('DP-001', 'Nicole', [Authorization::LICENSE_B]);
-$bob = new DeliveryPerson('DP-002', 'Bob', [Authorization::DRONE_LICENSE]);
+require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/helper/autoload.php';
 
-$bike = new CargoBike('VC-001');
-$drone = new DeliveryDrone('DR-001');
+use SpeedyDelivery\App\ApplicationMain;
 
-// Vélo cargo
-echo 'Vélo cargo' . PHP_EOL;
+ApplicationMain::runApp();
 
 try {
     $bike->assignDeliveryPerson($bob);
