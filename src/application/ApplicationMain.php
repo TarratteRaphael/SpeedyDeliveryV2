@@ -7,9 +7,9 @@ use SpeedyDelivery\Enums\BulkType;
 
 use SpeedyDelivery\Exceptions\LogisticsException;
 
+use SpeedyDelivery\Factories\CargoBikeFactory;
+use SpeedyDelivery\Factories\DroneFactory;
 use SpeedyDelivery\Factories\VanFactory;
-use SpeedyDelivery\Fleet\CargoBike;
-use SpeedyDelivery\Fleet\DeliveryDrone;
 use SpeedyDelivery\Fleet\DeliveryPerson;
 
 use SpeedyDelivery\Merchandise\ManufacturedProduct;
@@ -42,16 +42,16 @@ class ApplicationMain
         $nicole = new DeliveryPerson('DP-001', 'Nicole', [Authorization::LICENSE_B]);
         $billy = new DeliveryPerson('DP-002', 'Billy', [Authorization::DRONE_LICENSE]);
 
-        $sand = new RawMaterial('RM-001', 500, 0.3, 120, BulkType::SOLID, 'CERT-42');
+        $cement = new RawMaterial('RM-001', 500, 0.3, 120, BulkType::SOLID, 'CERT-42');
         $shoes = new ManufacturedProduct('MP-001', 2.0, 0.1, 100, '3760123456789', true, 0.20);
         $chair = new ManufacturedProduct('MP-002', 6.5, 0.2, 150, '3014532349403', false, 0.20);
 
-        $sandBox = new Package('PKG-003', $sand, false);
+        $cementBox = new Package('PKG-003', $cement, false);
         $shoesBox = new Package('PKG-004', $shoes, true);
         $chairBox = new Package('PKG-005', $chair, false);
 
         echo 'Quai de réception' . PHP_EOL;
-        $hub->addToReceptionDock($sandBox);
+        $hub->addToReceptionDock($cementBox);
         $hub->addToReceptionDock($shoesBox);
         $hub->addToReceptionDock($chairBox);
         $hub->controlReceptionDock();
@@ -83,15 +83,15 @@ class ApplicationMain
          echo PHP_EOL . 'Chargements' . PHP_EOL;
         
         try {
-            $bike->loadPackage($sandBox);
-            echo 'Sable chargé dans la camionnette' . PHP_EOL;
+            $van->loadPackage($cementBox);
+            echo 'Ciment chargé dans la camionnette' . PHP_EOL;
         } catch (LogisticsException $e) {
             echo $e->getMessage() . PHP_EOL;
         }
 
         try {
-            $bike->loadPackage($sandBox);
-            echo 'Sable chargé dans le vélo.' . PHP_EOL;
+            $bike->loadPackage($cementBox);
+            echo 'Ciment chargé dans le vélo.' . PHP_EOL;
         } catch (LogisticsException $e) {
             echo $e->getMessage() . PHP_EOL;
         }
@@ -115,7 +115,7 @@ class ApplicationMain
 
         try {
             $drone->loadPackage($chairBox);
-            echo 'Chaise chargé dans le drone' . PHP_EOL;
+            echo 'Chaise chargée dans le drone' . PHP_EOL;
         } catch (LogisticsException $e) {
             echo $e->getMessage() . PHP_EOL;
         }
