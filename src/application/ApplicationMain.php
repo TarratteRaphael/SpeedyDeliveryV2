@@ -106,8 +106,50 @@ class ApplicationMain
 
         $hub->setStrongWindWeatherAlert(true);
 
-        
-
+        try {
+            $drone->loadPackage($shoesBox);
+            echo 'Chaussures chargées dans le drone' . PHP_EOL;
+        } catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
         }
+
+        try {
+            $drone->loadPackage($chairBox);
+            echo 'Chaise chargé dans le drone' . PHP_EOL;
+        } catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
+        }
+
+
+        echo PHP_EOL . 'Tournée' . PHP_EOL;
+
+        try {
+            $van->makeTrip(60);
+            echo 'Energie restante de la camionnette: ' . $van->getEnergyLevel() . '%.' . PHP_EOL;
+        } catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
+        }
+
+         try {
+            $drone->makeTrip(40);
+            echo 'Energie restante du drone: ' . $drone->getEnergyLevel() . '%.' . PHP_EOL;
+        } catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
+        }
+
+
+        echo PHP_EOL . 'Tarifs pour 10 km' . PHP_EOL;
+
+        $calculator = new DeliveryCostCalculator(new StandardPricing());
+        echo 'Standard : ' . $calculator->calculate(10.0, $shoesBox) . ' €' . PHP_EOL;
+
+        $calculator->setStrategy(new ExpressPricing());
+        echo 'Express : ' . $calculator->calculate(10.0, $shoesBox) . ' €' . PHP_EOL;
+
+        $calculator->setStrategy(new EcoFriendlyPricing());
+        echo 'Eco : ' . $calculator->calculate(10.0, $shoesBox) . ' €' . PHP_EOL;
+        }
+
+
     }
 
