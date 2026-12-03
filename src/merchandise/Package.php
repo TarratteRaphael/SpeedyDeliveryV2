@@ -49,7 +49,7 @@ class Package
      */
     public function isFragile(): bool
     {
-        return $this->isFragile = true;
+        return $this->isFragile;
     }
     
 

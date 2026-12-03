@@ -90,10 +90,10 @@ class LogisticsHub
 
             if ($merchandise instanceof ManufacturedProduct) {
                 $product = $merchandise;
-                echo 'Produit manufacturé : code-barres ' . $product->getBarcode() . ', taxes ' . $product->calculateTaxAmount();
+                echo 'Produit manufacturé : code-barres ' . $product->getBarcode() . ', taxes ' . $product->calculateTaxAmount() . PHP_EOL;
             } elseif ($merchandise instanceof RawMaterial) {
                 $material = $merchandise;
-                echo 'Matière première : certificat '. ($material->verifySealingCertificate() ? 'valide' : 'invalide');
+                echo 'Matière première : certificat '. ($material->verifySealingCertificate() ? 'valide' : 'invalide') . PHP_EOL;
             }
         }
     }

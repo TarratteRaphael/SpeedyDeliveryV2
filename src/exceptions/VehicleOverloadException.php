@@ -14,7 +14,7 @@ class VehicleOverloadException extends LogisticsException
     */
     public function __construct(float $maxLoadKg, float $attemptedLoadKg)
     {
-        $message = 'Le véhicule ne peut pas transporter ' . $attemptedLoadKg . ' sa capacité maximale est de ' . $maxLoadKg . 'kg.';
+        $message = 'Le véhicule ne peut pas transporter ' . $attemptedLoadKg . 'kg, sa capacité maximale est de ' . $maxLoadKg . 'kg.';
         parent::__construct($message);
         $this->maxLoadKg = $maxLoadKg;
         $this->attemptedLoadKg = $attemptedLoadKg;
