@@ -5,6 +5,5 @@
         $tmp = explode('\\', $class_name);
         $class_clean = end($tmp);
         $folder = strtolower($tmp[count($tmp) - 2]);
-        require DOCUMENT_ROOT . '/' . $folder . '/' . $class_clean . '.php';
+        require DOCUMENT_ROOT . '/src/' . $folder . '/' . $class_clean . '.php';
     });
-
