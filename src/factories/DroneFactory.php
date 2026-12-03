@@ -1,18 +1,19 @@
 <?php
 namespace SpeedyDelivery\Factories;
 
-use SpeedyDelivery\Fleet\Van;
+use SpeedyDelivery\Fleet\DeliveryDrone;
 use SpeedyDelivery\Fleet\Vehicle;
 
 /**
- * Fabrique de camionnettes.
+ * Fabrique de drones de livraison.
  */
-class VanFactory extends VehicleFactory
+class DroneFactory extends VehicleFactory
 {
     /**
-     * Crée une camionnette.
+     * Crée un drone de livraison.
      *
      * @param string $registration Immatriculation du véhicule
+     * @return Vehicle Le drone créé
      */
     public function createVehicle(string $registration): Vehicle
     {
