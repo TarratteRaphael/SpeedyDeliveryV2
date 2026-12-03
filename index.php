@@ -18,6 +18,11 @@ use SpeedyDelivery\Merchandise\RawMaterial;
 
 use SpeedyDelivery\Hub\LogisticsHub;
 
+use SpeedyDelivery\Strategies\DeliveryCostCalculator;
+use SpeedyDelivery\Strategies\EcoFriendlyPricing;
+use SpeedyDelivery\Strategies\ExpressPricing;
+use SpeedyDelivery\Strategies\StandardPricing;
+
 // Création des objets
 $sand = new RawMaterial('RM-001', 500.0, 0.3, 120.0, BulkType::SOLID, 'CERT-42');
 $shoes = new ManufacturedProduct('MP-001', 2.0, 0.02, 100.0, '3760123456789', true, 0.20);
@@ -85,3 +90,13 @@ var_dump($hub1 === $hub2);
 $hub1->addToReceptionDock($heavyBox);
 $hub1->addToReceptionDock($fragileBox);
 $hub1->controlReceptionDock();
+
+
+$calculator = new DeliveryCostCalculator(new StandardPricing());
+echo $calculator->calculate(10.0, $fragileBox) . PHP_EOL;
+
+$calculator->setStrategy(new ExpressPricing());
+echo $calculator->calculate(10.0, $fragileBox) . PHP_EOL;
+
+$calculator->setStrategy(new EcoFriendlyPricing());
+echo $calculator->calculate(10.0, $fragileBox) . PHP_EOL;
