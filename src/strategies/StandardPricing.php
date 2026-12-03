@@ -10,7 +10,7 @@ use SpeedyDelivery\Merchandise\Package;
     * @param Package $package    Colis à livrer
     * @return float Coût de la livraison en euros
     */
-class StandardPricing extends PricingStrategy
+class StandardPricing implements PricingStrategy
 {
         public function calculateCost(float $distanceKm, Package $package): float
         {
