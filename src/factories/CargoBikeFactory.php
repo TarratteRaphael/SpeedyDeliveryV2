@@ -1,18 +1,19 @@
 <?php
 namespace SpeedyDelivery\Factories;
 
-use SpeedyDelivery\Fleet\Van;
+use SpeedyDelivery\Fleet\CargoBike;
 use SpeedyDelivery\Fleet\Vehicle;
 
 /**
- * Fabrique de camionnettes.
+ * Fabrique de vélos cargo.
  */
-class VanFactory extends VehicleFactory
+class CargoBikeFactory extends VehicleFactory
 {
     /**
-     * Crée une camionnette.
+     * Crée un vélo cargo.
      *
      * @param string $registration Immatriculation du véhicule
+     * @return Vehicle Le vélo cargo créé
      */
     public function createVehicle(string $registration): Vehicle
     {
