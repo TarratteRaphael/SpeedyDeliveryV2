@@ -16,6 +16,8 @@ use SpeedyDelivery\Merchandise\ManufacturedProduct;
 use SpeedyDelivery\Merchandise\Package;
 use SpeedyDelivery\Merchandise\RawMaterial;
 
+use SpeedyDelivery\Hub\LogisticsHub;
+
 // Création des objets
 $sand = new RawMaterial('RM-001', 500.0, 0.3, 120.0, BulkType::SOLID, 'CERT-42');
 $shoes = new ManufacturedProduct('MP-001', 2.0, 0.02, 100.0, '3760123456789', true, 0.20);
@@ -75,3 +77,11 @@ try {
 } catch (LogisticsException $e) {
     echo $e->getMessage() . PHP_EOL;
 }
+
+$hub1 = LogisticsHub::getInstance();
+$hub2 = LogisticsHub::getInstance();
+var_dump($hub1 === $hub2);
+
+$hub1->addToReceptionDock($heavyBox);
+$hub1->addToReceptionDock($fragileBox);
+$hub1->controlReceptionDock();
