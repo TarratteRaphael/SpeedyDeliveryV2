@@ -1,28 +1,4 @@
 <?php
-
-require_once __DIR__ . '/config/config.php';
-require_once __DIR__ . '/helper/autoload.php';
-
-use SpeedyDelivery\Enums\Authorization;
-use SpeedyDelivery\Enums\BulkType;
-
-use SpeedyDelivery\Exceptions\LogisticsException;
-
-use SpeedyDelivery\Fleet\CargoBike;
-use SpeedyDelivery\Fleet\DeliveryDrone;
-use SpeedyDelivery\Fleet\DeliveryPerson;
-
-use SpeedyDelivery\Merchandise\ManufacturedProduct;
-use SpeedyDelivery\Merchandise\Package;
-use SpeedyDelivery\Merchandise\RawMaterial;
-
-use SpeedyDelivery\Hub\LogisticsHub;
-
-use SpeedyDelivery\Strategies\DeliveryCostCalculator;
-use SpeedyDelivery\Strategies\EcoFriendlyPricing;
-use SpeedyDelivery\Strategies\ExpressPricing;
-use SpeedyDelivery\Strategies\StandardPricing;
-
 // Création des objets
 $sand = new RawMaterial('RM-001', 500.0, 0.3, 120.0, BulkType::SOLID, 'CERT-42');
 $shoes = new ManufacturedProduct('MP-001', 2.0, 0.02, 100.0, '3760123456789', true, 0.20);

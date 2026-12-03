@@ -1,1 +1,56 @@
 <?php
+
+namespace SpeedyDelivery\App;
+
+use SpeedyDelivery\Enums\Authorization;
+use SpeedyDelivery\Enums\BulkType;
+
+use SpeedyDelivery\Exceptions\LogisticsException;
+
+use SpeedyDelivery\Factories\VanFactory;
+use SpeedyDelivery\Fleet\CargoBike;
+use SpeedyDelivery\Fleet\DeliveryDrone;
+use SpeedyDelivery\Fleet\DeliveryPerson;
+
+use SpeedyDelivery\Merchandise\ManufacturedProduct;
+use SpeedyDelivery\Merchandise\Package;
+use SpeedyDelivery\Merchandise\RawMaterial;
+
+use SpeedyDelivery\Hub\LogisticsHub;
+
+use SpeedyDelivery\Strategies\DeliveryCostCalculator;
+use SpeedyDelivery\Strategies\EcoFriendlyPricing;
+use SpeedyDelivery\Strategies\ExpressPricing;
+use SpeedyDelivery\Strategies\StandardPricing;
+
+/**
+* Programme principal : déroule le scénario complet de la logistique Speed Delivery.
+*/
+class ApplicationMain
+{
+    /**
+    * Lance le scénario : hub, véhicules, colis, contrôle du quai, chargements, tournée et tarifs.
+    */
+    public static function runApp(): void
+    {
+        $hub = LogisticsHub::getInstance();
+
+        $van = (new VanFactory())->commissionVehicle('AB-234-CD');
+        $bike = (new CargoBikeFactory())->commissionVehicle('VC-001');
+        $drone = (new DroneFactory())->commissionVehicle('DR-001');
+
+        $nicole = new DeliveryPerson('DP-001', 'Nicole', [Authorization::LICENSE_B]);
+        $billy = new DeliveryPerson('DP-002', 'Billy', [Authorization::DRONE_LICENSE]);
+
+        $sand = new RawMaterial('RM-001', 500, 0.3, 120, BulkType::SOLID, 'CERT-42');
+        $shoes = new ManufacturedProduct('MP-001', 2.0, 0.1, 100, '3760123456789', true, 0.20);
+        $chair = new ManufacturedProduct('MP-002', 6.5, 0.2, 150, '3014532349403', false, 0.20);
+
+        $sandBox = new Package('PKG-003', $sand, false);
+        $shoesBox = new Package('PKG-004', $shoes, true);
+        $chairBox = new Package('PKG-005', $chair, false);
+
+
+    }
+
+}
