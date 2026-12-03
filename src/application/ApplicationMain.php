@@ -149,7 +149,5 @@ class ApplicationMain
         $calculator->setStrategy(new EcoFriendlyPricing());
         echo 'Eco : ' . $calculator->calculate(10.0, $shoesBox) . ' €' . PHP_EOL;
         }
-
-
     }
 
