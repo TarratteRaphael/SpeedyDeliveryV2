@@ -79,7 +79,35 @@ class ApplicationMain
             echo $e->getMessage() . PHP_EOL;
         }
 
+
+         echo PHP_EOL . 'Chargements' . PHP_EOL;
         
+        try {
+            $bike->loadPackage($sandBox);
+            echo 'Sable chargé dans la camionnette' . PHP_EOL;
+        } catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
+        }
+
+        try {
+            $bike->loadPackage($sandBox);
+            echo 'Sable chargé dans le vélo.' . PHP_EOL;
+        } catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
+        }
+
+        try {
+            $bike->loadPackage($shoesBox);
+            echo 'Chaussures chargées dans le vélo' . PHP_EOL;
+        }catch (LogisticsException $e) {
+            echo $e->getMessage() . PHP_EOL;
+        }
+
+
+        $hub->setStrongWindWeatherAlert(true);
+
+        
+
+        }
     }
 
-}
