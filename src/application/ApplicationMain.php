@@ -1,6 +1,6 @@
 <?php
 
-namespace SpeedyDelivery\App;
+namespace SpeedyDelivery\Application;
 
 use SpeedyDelivery\Enums\Authorization;
 use SpeedyDelivery\Enums\BulkType;
